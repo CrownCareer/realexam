@@ -179,9 +179,7 @@
   <div class="container">
     <h1 class="page-title">🔍 টাইপিং ফলাফল ও বিস্তারিত</h1>
 
-    <!-- ৩টি মূল কার্ড -->
     <div class="cards-grid">
-      <!-- বাম কার্ড: তারিখ, ভাষা, সময় -->
       <div class="card card-left">
         <div class="card-header">তারিখ, ভাষা, সময়</div>
         <div class="card-body">
@@ -204,7 +202,6 @@
         </div>
       </div>
 
-      <!-- মাঝের কার্ড: দক্ষতা, গতি, গণনা -->
       <div class="card card-mid">
         <div class="card-header">দক্ষতা, গতি, গণনা</div>
         <div class="card-body">
@@ -224,7 +221,6 @@
         </div>
       </div>
 
-      <!-- ডান কার্ড: বিশ্লেষণ -->
       <div class="card card-right">
         <div class="card-header">বিশ্লেষণ</div>
         <div class="card-body">
@@ -248,19 +244,16 @@
       </div>
     </div>
 
-    <!-- ফলাফল ব্যানার -->
     <div class="result-banner">
       <span>🔆 ফলাফল:</span>
       <span id="res-status" class="badge badge-fail">FAIL</span>
     </div>
 
-    <!-- Writing Part -->
     <div class="section-block">
       <div class="section-title">Writing Part (আপনার অংশ):</div>
       <div id="writing-part-box" class="text-box"></div>
     </div>
 
-    <!-- Main Passage -->
     <div class="section-block">
       <div class="section-title">Main Passage (মূল অনুচ্ছেদ):</div>
       <div id="main-passage-box" class="text-box"></div>
@@ -268,11 +261,6 @@
   </div>
 
   <script>
-    /**
-     * স্পেস, ট্যাব ও লাইনব্রেক বাদ দিয়ে ইউনিকোড ক্যারেক্টার (Codepoint) গণনা করে।
-     * - বাংলায়: প্রতিটি স্বতন্ত্র বর্ণ, কার, হসন্ত ও যতিচিহ্ন আলাদা ক্যারেক্টার হিসেবে গণ্য হয়।
-     * - ইংরেজিতে: প্রতিটি অক্ষর, সংখ্যা ও চিহ্ন ১টি ক্যারেক্টার হিসেবে গণ্য হয়।
-     */
     function countCodepointsNoSpace(text = "") {
       const cleaned = String(text)
         .normalize("NFC")
@@ -280,9 +268,6 @@
       return Array.from(cleaned).length;
     }
 
-    /**
-     * টেক্সটকে শব্দে ভাগ করে (NFC নরমালাইজেশনসহ)।
-     */
     function splitIntoWords(text = "") {
       return String(text)
         .normalize("NFC")
@@ -291,9 +276,6 @@
         .filter(Boolean);
     }
 
-    /**
-     * সেকেন্ডকে MM:SS ফরম্যাটে রূপান্তর করে।
-     */
     function formatMMSS(totalSeconds = 0) {
       const sec = Math.max(0, Math.floor(Number(totalSeconds) || 0));
       const m = Math.floor(sec / 60);
@@ -301,9 +283,6 @@
       return `${m}:${String(s).padStart(2, "0")}`;
     }
 
-    /**
-     * HTML নিরাপদ করার হেল্পার।
-     */
     function escapeHtml(str = "") {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -312,11 +291,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    /**
-     * বাংলা ও ইংরেজি উভয় ভাষার জন্য BCC-ধাঁচের মূল্যায়ন ফাংশন।
-     * - 5 Characters/Strokes = 1 Word
-     * - ভুল শব্দের ক্যারেক্টার Net WPM-এর সঠিক ক্যারেক্টারে যুক্ত হয় না
-     */
     function evaluateTyping(config) {
       const {
         mainPassage = "",
@@ -332,11 +306,11 @@
       const passageWords = splitIntoWords(mainPassage);
       const typedWords = splitIntoWords(typedText);
 
-      let totalCharacters = 0;     // মোট টাইপ করা ক্যারেক্টার (স্পেস ছাড়া)
-      let correctCharacters = 0;   // সম্পূর্ণ সঠিক শব্দের ক্যারেক্টার
-      let wrongCharacters = 0;     // ভুল শব্দের ক্যারেক্টার
-      let correctWords = 0;        // সম্পূর্ণ সঠিক শব্দের সংখ্যা
-      let wrongWords = 0;          // ভুল শব্দের সংখ্যা
+      let totalCharacters = 0;
+      let correctCharacters = 0;
+      let wrongCharacters = 0;
+      let correctWords = 0;
+      let wrongWords = 0;
 
       const renderedTypedParts = [];
       const wordDetails = [];
@@ -371,7 +345,6 @@
         });
       }
 
-      // ৫টি নির্ভুল ক্যারেক্টার/স্ট্রোক = ১ শব্দ
       const fiveStrokeWords = correctCharacters / 5;
       const grossFiveStrokeWords = totalCharacters / 5;
       const elapsedMinutes = elapsedSeconds > 0 ? elapsedSeconds / 60 : 0;
@@ -415,9 +388,6 @@
       };
     }
 
-    /**
-     * ফলাফল DOM-এ দেখানোর ফাংশন।
-     */
     function renderTypingReport(report) {
       document.getElementById("res-date").textContent = report.date;
       document.getElementById("res-language").textContent = report.language;
@@ -447,7 +417,6 @@
       document.getElementById("main-passage-box").innerHTML = report.mainPassageHtml;
     }
 
-    // --- ডেমো ডেটা (আপনার পরীক্ষার ডেটা দিয়ে এটি প্রতিস্থাপন করবেন) ---
     const sampleMainPassage =
       "আধুনিক প্রশাসনিক কাঠামো, স্বয়ংক্রিয় আর্থিক লেনদেন এবং আন্তঃপ্রাতিষ্ঠানিক তথ্যপ্রযুক্তি ব্যবস্থাপনায় নির্ভুল বাংলা টাইপিং দক্ষতা অত্যন্ত গুরুত্বপূর্ণ। জটিল যুক্তবর্ণ, স্বতন্ত্র কার-চিহ্ন, বিরামচিহ্ন ও যতিচিহ্নের সূক্ষ্ম পার্থক্য উপেক্ষা করলে নথিপত্রের অর্থ বিকৃত হতে পারে। দ্রুতগতিতে লিখতে গিয়ে অসাবধানতাবশত বানান ভ্রান্তি ঘটলে বারবার ব্যাকস্পেস ব্যবহার করতে হয়, যার ফলে সামগ্রিক কর্মদক্ষতা ও ধারাবাহিকতা ব্যাহত হয়। অন্যদিকে সংযত গতি, স্থির মনোযোগ এবং নিয়মিত অনুশীলন দীর্ঘস্থায়ী চাপের মধ্যেও নির্ভুলতা বজায় রাখতে সহায়তা করে। প্রতিযোগিতামূলক পরীক্ষায় সামান্য বানানচ্যুতি বা ভুল বিরামচিহ্নও নেতিবাচক প্রভাব ফেলে, তাই চূড়ান্ত জমা দেওয়ার আগে প্রতিটি বাক্য সতর্কতার সাথে যাচাই করা আবশ্যক।";
 

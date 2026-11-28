@@ -270,8 +270,8 @@
   <script>
     /**
      * স্পেস, ট্যাব ও লাইনব্রেক বাদ দিয়ে ইউনিকোড ক্যারেক্টার (Codepoint) গণনা করে।
-     * বাংলায় প্রতিটি বর্ণ, কার, হসন্ত ও যতিচিহ্ন আলাদা ক্যারেক্টার হিসেবে গণ্য হয়।
-     * ইংরেজিতে প্রতিটি অক্ষর, সংখ্যা ও চিহ্ন ১টি ক্যারেক্টার হিসেবে গণ্য হয়।
+     * - বাংলায়: প্রতিটি স্বতন্ত্র বর্ণ, কার, হসন্ত ও যতিচিহ্ন আলাদা ক্যারেক্টার হিসেবে গণ্য হয়।
+     * - ইংরেজিতে: প্রতিটি অক্ষর, সংখ্যা ও চিহ্ন ১টি ক্যারেক্টার হিসেবে গণ্য হয়।
      */
     function countCodepointsNoSpace(text = "") {
       const cleaned = String(text)
@@ -334,10 +334,12 @@
 
       let totalCharacters = 0;     // মোট টাইপ করা ক্যারেক্টার (স্পেস ছাড়া)
       let correctCharacters = 0;   // সম্পূর্ণ সঠিক শব্দের ক্যারেক্টার
+      let wrongCharacters = 0;     // ভুল শব্দের ক্যারেক্টার
       let correctWords = 0;        // সম্পূর্ণ সঠিক শব্দের সংখ্যা
       let wrongWords = 0;          // ভুল শব্দের সংখ্যা
 
       const renderedTypedParts = [];
+      const wordDetails = [];
 
       for (let i = 0; i < typedWords.length; i++) {
         const tWord = typedWords[i];
@@ -354,17 +356,28 @@
           renderedTypedParts.push(escapeHtml(tWord));
         } else {
           wrongWords += 1;
+          wrongCharacters += wordChars;
           renderedTypedParts.push(
             `<span class="wrong-word" title="সঠিক: ${escapeHtml(pWord || "")}">${escapeHtml(tWord)}</span>`
           );
         }
+
+        wordDetails.push({
+          index: i + 1,
+          expected: pWord,
+          typed: tWord,
+          isCorrect: isWordCorrect,
+          charCount: wordChars
+        });
       }
 
-      // ৫টি নির্ভুল ক্যারেক্টার = ১ শব্দ
+      // ৫টি নির্ভুল ক্যারেক্টার/স্ট্রোক = ১ শব্দ
       const fiveStrokeWords = correctCharacters / 5;
+      const grossFiveStrokeWords = totalCharacters / 5;
       const elapsedMinutes = elapsedSeconds > 0 ? elapsedSeconds / 60 : 0;
 
       const wpm = elapsedMinutes > 0 ? fiveStrokeWords / elapsedMinutes : 0;
+      const grossWpm = elapsedMinutes > 0 ? grossFiveStrokeWords / elapsedMinutes : 0;
       const accuracy =
         totalCharacters > 0 ? (correctCharacters / totalCharacters) * 100 : 0;
       const errorRate = totalCharacters > 0 ? 100 - accuracy : 0;
@@ -385,16 +398,20 @@
         totalTimeText: `${Math.round(totalSeconds / 60)} মিনিট`,
         elapsedTimeText: formatMMSS(elapsedSeconds),
         wpm: wpm.toFixed(2),
+        grossWpm: grossWpm.toFixed(2),
         accuracy: accuracy.toFixed(2),
         fiveStrokeWords: Number(fiveStrokeWords.toFixed(2)),
+        grossFiveStrokeWords: Number(grossFiveStrokeWords.toFixed(2)),
         correctWords,
         totalCharacters,
         correctCharacters,
+        wrongCharacters,
         wrongWords,
         errorRate: errorRate.toFixed(2),
         passed,
         writingHtml: renderedTypedParts.join(" "),
-        mainPassageHtml: escapeHtml(String(mainPassage).normalize("NFC").trim())
+        mainPassageHtml: escapeHtml(String(mainPassage).normalize("NFC").trim()),
+        wordDetails
       };
     }
 

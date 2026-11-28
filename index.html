@@ -5,168 +5,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>টাইপিং ফলাফল ও বিস্তারিত</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif;
-      background-color: #f4f7fb;
+      background: #f4f7fb;
       color: #1f2937;
-      padding: 24px 16px;
+      padding: 20px 14px;
       line-height: 1.6;
     }
-
     .container {
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
       border: 1px solid #e5e7eb;
     }
-
     .page-title {
       text-align: center;
       font-size: 24px;
       font-weight: 700;
       color: #1e3a8a;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
-
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-
     @media (max-width: 900px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
+      .cards-grid { grid-template-columns: 1fr; }
     }
-
     .card {
-      border-radius: 10px;
       border: 1px solid #e5e7eb;
-      background: #ffffff;
+      border-radius: 10px;
       overflow: hidden;
+      background: #fff;
     }
-
     .card-header {
       padding: 10px 16px;
       font-weight: 700;
       font-size: 16px;
       border-bottom: 1px solid #e5e7eb;
     }
-
-    .card-left .card-header {
-      background: #eefaf3;
-      color: #15803d;
-    }
-
-    .card-mid .card-header {
-      background: #fffbeb;
-      color: #b45309;
-    }
-
-    .card-right .card-header {
-      background: #fef2f2;
-      color: #b91c1c;
-    }
-
-    .card-body {
-      padding: 14px 16px;
-    }
-
+    .card-left .card-header { background: #eefaf3; color: #15803d; }
+    .card-mid .card-header { background: #fffbeb; color: #b45309; }
+    .card-right .card-header { background: #fef2f2; color: #b91c1c; }
+    .card-body { padding: 14px 16px; }
     .stat-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       padding: 7px 0;
       border-bottom: 1px dashed #f1f5f9;
       font-size: 14.5px;
     }
-
-    .stat-row:last-child {
-      border-bottom: none;
-    }
-
-    .stat-label {
-      color: #374151;
-    }
-
-    .stat-value {
-      font-weight: 700;
-      color: #111827;
-    }
-
-    .formula-note {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #6b7280;
-    }
-
+    .stat-row:last-child { border-bottom: none; }
+    .stat-value { font-weight: 700; color: #111827; }
+    .formula-note { font-size: 12px; color: #6b7280; margin-top: 6px; }
     .result-banner {
       background: #14869c;
-      color: #ffffff;
+      color: #fff;
       border-radius: 10px;
-      padding: 16px 20px;
+      padding: 14px 18px;
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 12px;
       font-size: 20px;
       font-weight: 700;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
-
     .badge {
       padding: 4px 14px;
       border-radius: 6px;
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.5px;
     }
-
-    .badge-pass {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .badge-fail {
-      background: #ffffff;
-      color: #dc2626;
-    }
-
-    .section-block {
-      margin-bottom: 20px;
-    }
-
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #111827;
-      margin-bottom: 8px;
-    }
-
+    .badge-pass { background: #dcfce7; color: #15803d; }
+    .badge-fail { background: #ffffff; color: #dc2626; }
+    .section-block { margin-bottom: 18px; }
+    .section-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
     .text-box {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 16px;
+      padding: 15px;
       font-size: 17px;
       line-height: 1.9;
-      color: #1e293b;
       word-wrap: break-word;
     }
-
     .wrong-word {
-      background-color: #fee2e2;
+      background: #fee2e2;
       color: #b91c1c;
       border: 1px solid #f87171;
       border-radius: 4px;
@@ -183,40 +114,19 @@
       <div class="card card-left">
         <div class="card-header">তারিখ, ভাষা, সময়</div>
         <div class="card-body">
-          <div class="stat-row">
-            <span class="stat-label">📅 তারিখ:</span>
-            <span class="stat-value" id="res-date">--/--/----</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-label">🌐 ভাষা:</span>
-            <span class="stat-value" id="res-language">--</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-label">⏱️ মোট সময়:</span>
-            <span class="stat-value" id="res-total-time">--</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-label">⌛ ব্যয়িত সময়:</span>
-            <span class="stat-value" id="res-elapsed-time">--</span>
-          </div>
+          <div class="stat-row"><span>📅 তারিখ:</span><span class="stat-value" id="res-date">--</span></div>
+          <div class="stat-row"><span>🌐 ভাষা:</span><span class="stat-value" id="res-language">--</span></div>
+          <div class="stat-row"><span>⏱️ মোট সময়:</span><span class="stat-value" id="res-total-time">--</span></div>
+          <div class="stat-row"><span>⌛ ব্যয়িত সময়:</span><span class="stat-value" id="res-elapsed-time">--</span></div>
         </div>
       </div>
 
       <div class="card card-mid">
         <div class="card-header">দক্ষতা, গতি, গণনা</div>
         <div class="card-body">
-          <div class="stat-row">
-            <span class="stat-label">🚀 WPM:</span>
-            <span class="stat-value" id="res-wpm">0.00</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-label">🎯 Accuracy:</span>
-            <span class="stat-value" id="res-accuracy">0.00%</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-label">⌨️ সঠিক শব্দ (5 Stroke):</span>
-            <span class="stat-value" id="res-correct-words-5stroke">0 (0 শব্দ)</span>
-          </div>
+          <div class="stat-row"><span>🚀 WPM:</span><span class="stat-value" id="res-wpm">0.00</span></div>
+          <div class="stat-row"><span>🎯 Accuracy:</span><span class="stat-value" id="res-accuracy">0.00%</span></div>
+          <div class="stat-row"><span>⌨️ সঠিক শব্দ (5 Stroke):</span><span class="stat-value" id="res-correct-words-5stroke">0 (0 শব্দ)</span></div>
           <div class="formula-note">ƒ গণনা: নির্ভুল স্ট্রোক (5 Stroke = 1 Word)</div>
         </div>
       </div>
@@ -224,22 +134,10 @@
       <div class="card card-right">
         <div class="card-header">বিশ্লেষণ</div>
         <div class="card-body">
-          <div class="stat-row">
-            <span class="stat-label">📊 Character:</span>
-            <span class="stat-value" id="res-total-chars">0</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-label">✅ সঠিক Character:</span>
-            <span class="stat-value" id="res-correct-chars">0</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-label">❌ ভুল শব্দ:</span>
-            <span class="stat-value" id="res-wrong-words">0</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-label">📉 ভুলের হার:</span>
-            <span class="stat-value" id="res-error-rate">0.00%</span>
-          </div>
+          <div class="stat-row"><span>📊 Character:</span><span class="stat-value" id="res-total-chars">0</span></div>
+          <div class="stat-row"><span>✅ সঠিক Character:</span><span class="stat-value" id="res-correct-chars">0</span></div>
+          <div class="stat-row"><span>❌ ভুল শব্দ:</span><span class="stat-value" id="res-wrong-words">0</span></div>
+          <div class="stat-row"><span>📉 ভুলের হার:</span><span class="stat-value" id="res-error-rate">0.00%</span></div>
         </div>
       </div>
     </div>
@@ -261,30 +159,24 @@
   </div>
 
   <script>
-    function countCodepointsNoSpace(text = "") {
-      const cleaned = String(text)
-        .normalize("NFC")
-        .replace(/\s+/g, "");
+    function countCodepointsNoSpace(text) {
+      var cleaned = String(text || "").normalize("NFC").replace(/\s+/g, "");
       return Array.from(cleaned).length;
     }
 
-    function splitIntoWords(text = "") {
-      return String(text)
-        .normalize("NFC")
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean);
+    function splitIntoWords(text) {
+      return String(text || "").normalize("NFC").trim().split(/\s+/).filter(Boolean);
     }
 
-    function formatMMSS(totalSeconds = 0) {
-      const sec = Math.max(0, Math.floor(Number(totalSeconds) || 0));
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${m}:${String(s).padStart(2, "0")}`;
+    function formatMMSS(totalSeconds) {
+      var sec = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return m + ":" + (s < 10 ? "0" + s : String(s));
     }
 
-    function escapeHtml(str = "") {
-      return String(str)
+    function escapeHtml(str) {
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -292,99 +184,72 @@
     }
 
     function evaluateTyping(config) {
-      const {
-        mainPassage = "",
-        typedText = "",
-        language = "Bangla",
-        totalSeconds = 300,
-        elapsedSeconds = 300,
-        minWpm = 20,
-        maxErrorRate = 5,
-        dateStr = null
-      } = config;
+      var mainPassage = config.mainPassage || "";
+      var typedText = config.typedText || "";
+      var language = config.language || "Bangla";
+      var totalSeconds = Number(config.totalSeconds || 300);
+      var elapsedSeconds = Number(config.elapsedSeconds || 300);
+      var minWpm = typeof config.minWpm === "number" ? config.minWpm : 20;
+      var maxErrorRate = typeof config.maxErrorRate === "number" ? config.maxErrorRate : 5;
 
-      const passageWords = splitIntoWords(mainPassage);
-      const typedWords = splitIntoWords(typedText);
+      var passageWords = splitIntoWords(mainPassage);
+      var typedWords = splitIntoWords(typedText);
 
-      let totalCharacters = 0;
-      let correctCharacters = 0;
-      let wrongCharacters = 0;
-      let correctWords = 0;
-      let wrongWords = 0;
+      var totalCharacters = 0;
+      var correctCharacters = 0;
+      var correctWords = 0;
+      var wrongWords = 0;
+      var renderedTypedParts = [];
 
-      const renderedTypedParts = [];
-      const wordDetails = [];
-
-      for (let i = 0; i < typedWords.length; i++) {
-        const tWord = typedWords[i];
-        const pWord = i < passageWords.length ? passageWords[i] : "";
-        const wordChars = countCodepointsNoSpace(tWord);
+      for (var i = 0; i < typedWords.length; i++) {
+        var tWord = typedWords[i];
+        var pWord = i < passageWords.length ? passageWords[i] : "";
+        var wordChars = countCodepointsNoSpace(tWord);
 
         totalCharacters += wordChars;
 
-        const isWordCorrect = pWord !== "" && tWord === pWord;
-
-        if (isWordCorrect) {
+        if (pWord !== "" && tWord === pWord) {
           correctWords += 1;
           correctCharacters += wordChars;
           renderedTypedParts.push(escapeHtml(tWord));
         } else {
           wrongWords += 1;
-          wrongCharacters += wordChars;
           renderedTypedParts.push(
-            `<span class="wrong-word" title="সঠিক: ${escapeHtml(pWord || "")}">${escapeHtml(tWord)}</span>`
+            '<span class="wrong-word" title="সঠিক: ' + escapeHtml(pWord) + '">' + escapeHtml(tWord) + "</span>"
           );
         }
-
-        wordDetails.push({
-          index: i + 1,
-          expected: pWord,
-          typed: tWord,
-          isCorrect: isWordCorrect,
-          charCount: wordChars
-        });
       }
 
-      const fiveStrokeWords = correctCharacters / 5;
-      const grossFiveStrokeWords = totalCharacters / 5;
-      const elapsedMinutes = elapsedSeconds > 0 ? elapsedSeconds / 60 : 0;
+      var fiveStrokeWords = correctCharacters / 5;
+      var elapsedMinutes = elapsedSeconds > 0 ? elapsedSeconds / 60 : 0;
+      var wpm = elapsedMinutes > 0 ? fiveStrokeWords / elapsedMinutes : 0;
+      var accuracy = totalCharacters > 0 ? (correctCharacters / totalCharacters) * 100 : 0;
+      var errorRate = totalCharacters > 0 ? 100 - accuracy : 0;
+      var passed = typedWords.length > 0 && wpm >= minWpm && errorRate <= maxErrorRate;
 
-      const wpm = elapsedMinutes > 0 ? fiveStrokeWords / elapsedMinutes : 0;
-      const grossWpm = elapsedMinutes > 0 ? grossFiveStrokeWords / elapsedMinutes : 0;
-      const accuracy =
-        totalCharacters > 0 ? (correctCharacters / totalCharacters) * 100 : 0;
-      const errorRate = totalCharacters > 0 ? 100 - accuracy : 0;
-
-      const passed =
-        typedWords.length > 0 && wpm >= minWpm && errorRate <= maxErrorRate;
-
-      const now = new Date();
-      const formattedDate =
-        dateStr ||
-        `${String(now.getMonth() + 1).padStart(2, "0")}/${String(
-          now.getDate()
-        ).padStart(2, "0")}/${now.getFullYear()}`;
+      var now = new Date();
+      var dateStr = config.dateStr || (
+        String(now.getMonth() + 1).padStart(2, "0") + "/" +
+        String(now.getDate()).padStart(2, "0") + "/" +
+        now.getFullYear()
+      );
 
       return {
-        date: formattedDate,
-        language,
-        totalTimeText: `${Math.round(totalSeconds / 60)} মিনিট`,
+        date: dateStr,
+        language: language,
+        totalTimeText: Math.round(totalSeconds / 60) + " মিনিট",
         elapsedTimeText: formatMMSS(elapsedSeconds),
         wpm: wpm.toFixed(2),
-        grossWpm: grossWpm.toFixed(2),
         accuracy: accuracy.toFixed(2),
         fiveStrokeWords: Number(fiveStrokeWords.toFixed(2)),
-        grossFiveStrokeWords: Number(grossFiveStrokeWords.toFixed(2)),
-        correctWords,
-        totalCharacters,
-        correctCharacters,
-        wrongCharacters,
-        wrongWords,
+        correctWords: correctWords,
+        totalCharacters: totalCharacters,
+        correctCharacters: correctCharacters,
+        wrongWords: wrongWords,
         errorRate: errorRate.toFixed(2),
-        passed,
+        passed: passed,
         writingHtml: renderedTypedParts.join(" "),
-        mainPassageHtml: escapeHtml(String(mainPassage).normalize("NFC").trim()),
-        wordDetails
+        mainPassageHtml: escapeHtml(String(mainPassage).normalize("NFC").trim())
       };
     }
 
@@ -395,16 +260,16 @@
       document.getElementById("res-elapsed-time").textContent = report.elapsedTimeText;
 
       document.getElementById("res-wpm").textContent = report.wpm;
-      document.getElementById("res-accuracy").textContent = `${report.accuracy}%`;
+      document.getElementById("res-accuracy").textContent = report.accuracy + "%";
       document.getElementById("res-correct-words-5stroke").textContent =
-        `${report.fiveStrokeWords} (${report.correctWords} শব্দ)`;
+        report.fiveStrokeWords + " (" + report.correctWords + " শব্দ)";
 
       document.getElementById("res-total-chars").textContent = report.totalCharacters;
       document.getElementById("res-correct-chars").textContent = report.correctCharacters;
       document.getElementById("res-wrong-words").textContent = report.wrongWords;
-      document.getElementById("res-error-rate").textContent = `${report.errorRate}%`;
+      document.getElementById("res-error-rate").textContent = report.errorRate + "%";
 
-      const statusEl = document.getElementById("res-status");
+      var statusEl = document.getElementById("res-status");
       if (report.passed) {
         statusEl.textContent = "PASS";
         statusEl.className = "badge badge-pass";
@@ -417,13 +282,13 @@
       document.getElementById("main-passage-box").innerHTML = report.mainPassageHtml;
     }
 
-    const sampleMainPassage =
+    var sampleMainPassage =
       "আধুনিক প্রশাসনিক কাঠামো, স্বয়ংক্রিয় আর্থিক লেনদেন এবং আন্তঃপ্রাতিষ্ঠানিক তথ্যপ্রযুক্তি ব্যবস্থাপনায় নির্ভুল বাংলা টাইপিং দক্ষতা অত্যন্ত গুরুত্বপূর্ণ। জটিল যুক্তবর্ণ, স্বতন্ত্র কার-চিহ্ন, বিরামচিহ্ন ও যতিচিহ্নের সূক্ষ্ম পার্থক্য উপেক্ষা করলে নথিপত্রের অর্থ বিকৃত হতে পারে। দ্রুতগতিতে লিখতে গিয়ে অসাবধানতাবশত বানান ভ্রান্তি ঘটলে বারবার ব্যাকস্পেস ব্যবহার করতে হয়, যার ফলে সামগ্রিক কর্মদক্ষতা ও ধারাবাহিকতা ব্যাহত হয়। অন্যদিকে সংযত গতি, স্থির মনোযোগ এবং নিয়মিত অনুশীলন দীর্ঘস্থায়ী চাপের মধ্যেও নির্ভুলতা বজায় রাখতে সহায়তা করে। প্রতিযোগিতামূলক পরীক্ষায় সামান্য বানানচ্যুতি বা ভুল বিরামচিহ্নও নেতিবাচক প্রভাব ফেলে, তাই চূড়ান্ত জমা দেওয়ার আগে প্রতিটি বাক্য সতর্কতার সাথে যাচাই করা আবশ্যক।";
 
-    const sampleTypedText =
+    var sampleTypedText =
       "আধুনিক প্রশাসনিক কাঠামো, স্বয়ংক্রিয় আর্থিক লেনদেন এবং আন্তঃপ্রাতিষ্ঠানিক তথ্যপ্রযুক্তি ব্যবস্থাপনায় নির্ভুল বাংলা টাইপিং দক্ষতা অত্যন্ত গুরুত্বপূর্ণ। জটিল যুক্তবর্ণ, স্বতন্ত্র কার-চিহ্ন, বিরামচিহ্ন ও যতিচিহ্নের সূক্ষ্ম পার্থক্য উপেক্ষা করলে নথিপত্রের অর্থ বিকৃত হতে পারে। দ্রুতগিততে লিখতে গিয়ে অসাবধানতাবশত বানান ভ্রান্তি ঘটলে বারবার ব্যাকস্পেস ব্যবহার করতে হয়, যার ফলে সামগ্রিক কর্মদক্ষতা ও ধারাবাহিকতা ব্যাহত হয়। অন্যদিকে সংযত গতি, স্থির মনোযোগ এবং নিয়মিত অনুশীলন দীর্ঘস্থায়ী চাপের মধ্যেও নির্ভুলতা বজায় রাখতে সহায়তা করে। প্রতিযোগিতামূলক পরীক্ষায় সামান্য বানানচ্যুুতি বা ভুল বিরামচিহ্নও নেতিবাচক প্রভাব ফেলে,";
 
-    const initialReport = evaluateTyping({
+    var report = evaluateTyping({
       mainPassage: sampleMainPassage,
       typedText: sampleTypedText,
       language: "Bangla",
@@ -434,7 +299,7 @@
       dateStr: "11/28/2026"
     });
 
-    renderTypingReport(initialReport);
+    renderTypingReport(report);
   </script>
 </body>
 </html>
